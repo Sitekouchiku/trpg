@@ -85,39 +85,49 @@ export default function Nazo2027() {
         ))}
       </section>
 
+      {/* 見本のゼッケン。大学名と番号は架空 */}
+      <figure style={{ margin: "0 auto 24px", width: 260, textAlign: "center" }}>
+        <svg viewBox="0 0 260 220" width="100%" role="img" aria-label="たすきとゼッケンの見本">
+          <rect width="260" height="220" rx="12" fill="#888" />
+          <polygon points="200,0 240,0 60,90 20,90" fill="#fff" />
+          <rect x="30" y="70" width="200" height="135" rx="4" fill="#fff" stroke="#666" />
+          <rect x="30" y="70" width="200" height="38" fill="#d7000f" />
+          <text x="62" y="98" fill="#fff" fontSize="26" textAnchor="middle">★</text>
+          <rect x="84" y="83" width="120" height="12" fill="#fff" />
+          <text x="130" y="148" fill="#000" fontSize="32" fontWeight="700" textAnchor="middle">見本大</text>
+          <text x="130" y="188" fill="#14246b" fontSize="30" fontWeight="700" textAnchor="middle">22 - 1</text>
+          {[[38, 78], [222, 78], [38, 197], [222, 197]].map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="4" fill="#ddd" stroke="#666" />
+          ))}
+        </svg>
+        <figcaption style={{ marginTop: 4 }}>例</figcaption>
+      </figure>
+
       {order.map((r) => {
         const background = colors[r];
         return (
           <section
             key={r}
             style={{
-              background, position: "relative", marginBottom: 16, padding: "28px 16px", borderRadius: 10,
+              background, position: "relative", marginBottom: 16, padding: "28px 24px", borderRadius: 10,
               border: "1px solid #888",
             }}
           >
-            <div style={{ position: "relative", background: "#fff", color: "#000", border: "1px solid #666", borderRadius: 4 }}>
-              {/* ゼッケン上部の赤い帯（スポンサー欄を抽象化） */}
-              <div aria-hidden style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12, height: 44, background: "#d7000f", color: "#fff", fontSize: 24 }}>
-                ★<span style={{ width: 120, height: 12, background: "#fff" }} />
-              </div>
-              {[{ top: 4, left: 4 }, { top: 4, right: 4 }, { bottom: 4, left: 4 }, { bottom: 4, right: 4 }].map((pin, i) => (
-                <span
-                  key={i}
-                  aria-hidden
-                  style={{ position: "absolute", ...pin, width: 8, height: 8, borderRadius: 4, background: "#ddd", border: "1px solid #666" }}
-                />
-              ))}
-              <div style={{ padding: "8px 16px" }}>
-                {(puzzles[r] ?? ["準備中", "準備中", "準備中"]).map((text, j) => (
-                  <p key={j} style={{ marginTop: 8, whiteSpace: "pre-line", overflowWrap: "anywhere" }}>
-                    {["左", "中", "右"][j]}　{text}
-                  </p>
-                ))}
-              </div>
-              <div aria-hidden style={{ textAlign: "center", color: "#14246b", fontSize: 32, fontWeight: 700, paddingBottom: 8 }}>
-                ？？ - ？
-              </div>
-            </div>
+            {[{ top: 6, left: 8 }, { top: 6, right: 8 }, { bottom: 6, left: 8 }, { bottom: 6, right: 8 }].map((pin, i) => (
+              <span
+                key={i}
+                aria-hidden
+                style={{ position: "absolute", ...pin, width: 8, height: 8, borderRadius: 4, background: "#ddd", border: "1px solid #666" }}
+              />
+            ))}
+            {(puzzles[r] ?? ["準備中", "準備中", "準備中"]).map((text, j) => (
+              <p
+                key={j}
+                style={{ marginTop: 8, padding: "4px 8px", whiteSpace: "pre-line", overflowWrap: "anywhere", background: "#fff", color: "#000" }}
+              >
+                {["左", "中", "右"][j]}　{text}
+              </p>
+            ))}
           </section>
         );
       })}
