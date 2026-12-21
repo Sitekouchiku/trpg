@@ -10,6 +10,35 @@ const examples: [string, string][] = [
   ["ゆきがっぱ", "011 001 010 010 010"],
 ];
 
+// ゼッケンの上下に帯を入れる（帯の色, 地の色, 下の帯の色）
+const bib = (top: string, base: string, bottom = top) =>
+  `linear-gradient(${top} 0 20px, ${base} 20px calc(100% - 20px), ${bottom} calc(100% - 20px))`;
+
+// ゼッケン番号順（1〜21）
+const colors: string[] = [
+  "#7ed957", // 青山学院
+  bib("#000", "#a0185c"), // 國學院
+  "linear-gradient(#c8102e 50%, #fff 50%)", // 順天堂
+  "#8b1e3f", // 早稲田
+  "#d7000f", // 中央
+  "#bbaed9", // 駒澤
+  "#ffd900", // 城西
+  bib("#d7000f", "#fff", "#0057b8"), // 創価
+  bib("#e2231a", "#b5b5b6"), // 帝京
+  "#f4a6c0", // 日本
+  "#17334f", // 東洋
+  "#6f2c91", // 中央学院
+  bib("#00206b", "#fff"), // 東海
+  bib("#005239", "#fff", "#8b1e3f"), // 専修
+  bib("#006a4e", "#fff"), // 東京農業
+  "#0077c8", // 山梨学院
+  "#a8e063", // 大東文化
+  "#27348b", // 神奈川
+  "#fff", // 日本体育
+  bib("#1d2a5b", "#f08300"), // 法政
+  bib("#d7000f", "#fff"), // 学生連合
+];
+
 const line = { borderTop: "4px solid #b3202a", padding: "12px 0 20px" };
 const h2 = { fontSize: 20, fontWeight: 700 };
 
@@ -38,12 +67,28 @@ export default function Nazo2027() {
       </section>
 
       {order.map((r) => {
-        const [school, qs] = rows[r];
+        const [, qs] = rows[r];
+        const background = colors[r];
         return (
-          <section key={school} style={line}>
-            <h2 style={h2}>{school}</h2>
+          <section
+            key={r}
+            style={{
+              background, position: "relative", marginBottom: 16, padding: "28px 24px", borderRadius: 10,
+              border: "1px solid #888",
+            }}
+          >
+            {[{ top: 6, left: 8 }, { top: 6, right: 8 }, { bottom: 6, left: 8 }, { bottom: 6, right: 8 }].map((pin, i) => (
+              <span
+                key={i}
+                aria-hidden
+                style={{ position: "absolute", ...pin, width: 8, height: 8, borderRadius: 4, background: "#ddd", border: "1px solid #666" }}
+              />
+            ))}
             {qs.map(([mark, code, use], j) => (
-              <p key={j} style={{ marginTop: 8, overflowWrap: "anywhere" }}>
+              <p
+                key={j}
+                style={{ marginTop: 8, padding: "4px 8px", overflowWrap: "anywhere", background: "#fff", color: "#000" }}
+              >
                 {["左", "中", "右"][j]}　{mark}　{code}
                 {use && `（${use}）`}
               </p>
