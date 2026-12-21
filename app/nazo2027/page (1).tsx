@@ -91,25 +91,33 @@ export default function Nazo2027() {
           <section
             key={r}
             style={{
-              background, position: "relative", marginBottom: 16, padding: "28px 24px", borderRadius: 10,
+              background, position: "relative", marginBottom: 16, padding: "28px 16px", borderRadius: 10,
               border: "1px solid #888",
             }}
           >
-            {[{ top: 6, left: 8 }, { top: 6, right: 8 }, { bottom: 6, left: 8 }, { bottom: 6, right: 8 }].map((pin, i) => (
-              <span
-                key={i}
-                aria-hidden
-                style={{ position: "absolute", ...pin, width: 8, height: 8, borderRadius: 4, background: "#ddd", border: "1px solid #666" }}
-              />
-            ))}
-            {(puzzles[r] ?? ["準備中", "準備中", "準備中"]).map((text, j) => (
-              <p
-                key={j}
-                style={{ marginTop: 8, padding: "4px 8px", whiteSpace: "pre-line", overflowWrap: "anywhere", background: "#fff", color: "#000" }}
-              >
-                {["左", "中", "右"][j]}　{text}
-              </p>
-            ))}
+            <div style={{ position: "relative", background: "#fff", color: "#000", border: "1px solid #666", borderRadius: 4 }}>
+              {/* ゼッケン上部の赤い帯（スポンサー欄を抽象化） */}
+              <div aria-hidden style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12, height: 44, background: "#d7000f", color: "#fff", fontSize: 24 }}>
+                ★<span style={{ width: 120, height: 12, background: "#fff" }} />
+              </div>
+              {[{ top: 4, left: 4 }, { top: 4, right: 4 }, { bottom: 4, left: 4 }, { bottom: 4, right: 4 }].map((pin, i) => (
+                <span
+                  key={i}
+                  aria-hidden
+                  style={{ position: "absolute", ...pin, width: 8, height: 8, borderRadius: 4, background: "#ddd", border: "1px solid #666" }}
+                />
+              ))}
+              <div style={{ padding: "8px 16px" }}>
+                {(puzzles[r] ?? ["準備中", "準備中", "準備中"]).map((text, j) => (
+                  <p key={j} style={{ marginTop: 8, whiteSpace: "pre-line", overflowWrap: "anywhere" }}>
+                    {["左", "中", "右"][j]}　{text}
+                  </p>
+                ))}
+              </div>
+              <div aria-hidden style={{ textAlign: "center", color: "#14246b", fontSize: 32, fontWeight: 700, paddingBottom: 8 }}>
+                ？？ - ？
+              </div>
+            </div>
           </section>
         );
       })}
