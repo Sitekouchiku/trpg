@@ -151,7 +151,11 @@ export default function Nazo2027() {
               >
                 {labels[j]}　
                 {src ? (
-                  <img src={src} alt={`${labels[j]}の謎`} style={{ display: "block", maxWidth: "100%", margin: "0 auto" }} />
+                  <img
+                    src={src}
+                    alt={`${labels[j]}の謎`}
+                    style={{ display: "block", maxWidth: "100%", margin: "0 auto", boxSizing: "border-box", border: "2px solid #1d3147", borderRadius: 12 }}
+                  />
                 ) : (
                   text
                 )}
