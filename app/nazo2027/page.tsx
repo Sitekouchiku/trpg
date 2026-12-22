@@ -1,19 +1,21 @@
+import { existsSync, readdirSync } from "node:fs";
+import path from "node:path";
 import { rows, order } from "./questions";
 
 // ヒント枠に出すルール。増減はここで。
 const rules: string[] = [
-  "ひらがな1文字で3マス。",
-  "1行は、3つの言葉で7文字。",
+  "下のルールに従い、マスを埋めよ",
+  "ヒントが欲しい場合は言ってください",
 ];
 
 // 塗り方を推理するための例（1＝黒、0＝白、1文字につき3マス）
 const examples: [string, string][] = [
   ["かるた", "011 111 011"],
-  ["おせち", "111 101 001"],
-  ["こままわし", "011 111 111 011 101"],
-  ["すごろく", "111 010 111 011"],
-  ["はねつき", "011 101 011 001"],
   ["ゆきがっぱ", "011 001 010 010 010"],
+  ["かきぞめ", "011 001 110 101"],
+  ["じゅうばこ", "100 010 111 010 011"],
+  ["ちょうじゃ", "001 010 111 100 010"],
+  ["わなげ", "011 111 000"],
 ];
 
 // ゼッケンの上下に帯を入れる（帯の色, 地の色, 下の帯の色）
@@ -47,6 +49,22 @@ const colors: string[] = [
 
 const frame = { border: "1px solid #888", borderRadius: 10, padding: "20px 24px" };
 const pins = [{ top: 6, left: 8 }, { top: 6, right: 8 }, { bottom: 6, left: 8 }, { bottom: 6, right: 8 }];
+
+const sides = ["l", "c", "r"];
+const labels = ["左", "中", "右"];
+
+// public/nazo2027 にある画像を「大学番号-l / -c / -r」で引けるようにする
+function findImages() {
+  const dir = path.join(process.cwd(), "public", "nazo2027");
+  const images = new Map<string, string>();
+  if (!existsSync(dir)) return images;
+
+  for (const file of readdirSync(dir)) {
+    const m = file.match(/^0*(\d+)-([lcr])\.(png|jpe?g|svg|webp|gif)$/i);
+    if (m) images.set(`${m[1]}-${m[2].toLowerCase()}`, `/nazo2027/${file}`);
+  }
+  return images;
+}
 
 function Pins() {
   return (
@@ -95,6 +113,8 @@ function Cells({ bits }: { bits: string }) {
 }
 
 export default function Nazo2027() {
+  const images = findImages();
+
   return (
     <main style={{ maxWidth: 640, margin: "0 auto", padding: "24px 16px" }}>
       <h1 style={{ fontSize: 28, fontWeight: 700 }}>新春なぞ駅伝 2027</h1>
@@ -121,14 +141,22 @@ export default function Nazo2027() {
       {order.map((r) => (
         <section key={r} style={{ ...frame, background: colors[r], position: "relative", marginBottom: 16, padding: "28px 24px" }}>
           <Pins />
-          {rows[r].q.map((text, j) => (
-            <p
-              key={j}
-              style={{ marginTop: 8, padding: "4px 8px", whiteSpace: "pre-line", overflowWrap: "anywhere", background: "#fff", color: "#000" }}
-            >
-              {["左", "中", "右"][j]}　{text}
-            </p>
-          ))}
+          {rows[r].q.map((text, j) => {
+            const src = images.get(`${r + 1}-${sides[j]}`);
+            return (
+              <div
+                key={j}
+                style={{ marginTop: 8, padding: "4px 8px", whiteSpace: "pre-line", overflowWrap: "anywhere", background: "#fff", color: "#000" }}
+              >
+                {labels[j]}　
+                {src ? (
+                  <img src={src} alt={`${labels[j]}の謎`} style={{ display: "block", maxWidth: "100%", margin: "0 auto" }} />
+                ) : (
+                  text
+                )}
+              </div>
+            );
+          })}
         </section>
       ))}
     </main>
