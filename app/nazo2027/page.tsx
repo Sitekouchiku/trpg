@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { rows, order } from "./questions";
+import { connection } from "next/server";
+import { rows } from "./questions";
 
 // ヒント枠に出すルール。増減はここで。
 const rules: string[] = [
@@ -67,6 +68,17 @@ function findImages() {
   return images;
 }
 
+// 1〜20番はシャッフルし、最後の21番（学生連合）は一番下に固定する
+function shuffledOrder() {
+  const last = rows.length - 1;
+  const list = Array.from({ length: last }, (_, i) => i);
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return [...list, last];
+}
+
 function Pins() {
   return (
     <>
@@ -113,8 +125,10 @@ function Cells({ bits }: { bits: string }) {
   );
 }
 
-export default function Nazo2027() {
+export default async function Nazo2027() {
+  await connection(); // 表示のたびに順番を変える（ビルド時に固定させない）
   const images = findImages();
+  const order = shuffledOrder();
 
   return (
     <main style={{ maxWidth: 640, margin: "0 auto", padding: "24px 16px" }}>
