@@ -1,5 +1,11 @@
 import { rows, order } from "./questions";
 
+// ヒント枠に出すルール。増減はここで。
+const rules: string[] = [
+  "ひらがな1文字で3マス。",
+  "1行は、3つの言葉で7文字。",
+];
+
 // 塗り方を推理するための例（1＝黒、0＝白、1文字につき3マス）
 const examples: [string, string][] = [
   ["かるた", "011 111 011"],
@@ -39,8 +45,54 @@ const colors: string[] = [
   bib("#d7000f", "#fff"), // 学生連合
 ];
 
-const line = { borderTop: "4px solid #b3202a", padding: "12px 0 20px" };
-const h2 = { fontSize: 20, fontWeight: 700 };
+const frame = { border: "1px solid #888", borderRadius: 10, padding: "20px 24px" };
+const pins = [{ top: 6, left: 8 }, { top: 6, right: 8 }, { bottom: 6, left: 8 }, { bottom: 6, right: 8 }];
+
+function Pins() {
+  return (
+    <>
+      {pins.map((pos, i) => (
+        <span
+          key={i}
+          aria-hidden
+          style={{ position: "absolute", ...pos, width: 8, height: 8, borderRadius: 4, background: "#ddd", border: "1px solid #666" }}
+        />
+      ))}
+    </>
+  );
+}
+
+// 見本のゼッケン（たすき付き）
+function BibSample() {
+  return (
+    <svg viewBox="0 0 260 220" width="100%" style={{ maxWidth: 260, display: "block", margin: "0 auto" }} role="img" aria-label="たすきとゼッケン">
+      <rect width="260" height="220" rx="12" fill="#888" />
+      <polygon points="200,0 240,0 60,90 20,90" fill="#fff" />
+      <rect x="30" y="70" width="200" height="135" rx="4" fill="#fff" stroke="#666" />
+      <rect x="30" y="70" width="200" height="38" fill="#d7000f" />
+      <text x="62" y="98" fill="#fff" fontSize="26" textAnchor="middle">★</text>
+      <rect x="84" y="83" width="120" height="12" fill="#fff" />
+      {[[38, 78], [222, 78], [38, 197], [222, 197]].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="4" fill="#ddd" stroke="#666" />
+      ))}
+    </svg>
+  );
+}
+
+// 塗り方の例（3マス1組）
+function Cells({ bits }: { bits: string }) {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+      {bits.split(" ").map((group, i) => (
+        <span key={i} style={{ display: "flex", border: "1px solid #888" }}>
+          {[...group].map((b, k) => (
+            <span key={k} style={{ width: 18, height: 18, background: b === "1" ? "#000" : "#fff" }} />
+          ))}
+        </span>
+      ))}
+    </div>
+  );
+}
 
 export default function Nazo2027() {
   return (
@@ -48,57 +100,27 @@ export default function Nazo2027() {
       <h1 style={{ fontSize: 28, fontWeight: 700 }}>新春なぞ駅伝 2027</h1>
       <p style={{ margin: "8px 0 24px" }}>たすきをつなげ。</p>
 
-      {/* 見本のゼッケン。大学名と番号は架空 */}
-      <figure style={{ margin: "0 auto 24px", width: 260, textAlign: "center" }}>
-        <svg viewBox="0 0 260 220" width="100%" role="img" aria-label="たすきとゼッケンの見本">
-          <rect width="260" height="220" rx="12" fill="#888" />
-          <polygon points="200,0 240,0 60,90 20,90" fill="#fff" />
-          <rect x="30" y="70" width="200" height="135" rx="4" fill="#fff" stroke="#666" />
-          <rect x="30" y="70" width="200" height="38" fill="#d7000f" />
-          <text x="62" y="98" fill="#fff" fontSize="26" textAnchor="middle">★</text>
-          <rect x="84" y="83" width="120" height="12" fill="#fff" />
-          <text x="130" y="148" fill="#000" fontSize="32" fontWeight="700" textAnchor="middle">見本大</text>
-          <text x="130" y="188" fill="#14246b" fontSize="30" fontWeight="700" textAnchor="middle">22 - 1</text>
-          {[[38, 78], [222, 78], [38, 197], [222, 197]].map(([x, y]) => (
-            <circle key={`${x}-${y}`} cx={x} cy={y} r="4" fill="#ddd" stroke="#666" />
+      {/* ヒント枠：ゼッケン・ルール・塗り方をまとめる */}
+      <section style={{ ...frame, marginBottom: 24 }}>
+        <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 12 }}>年賀状に記せ</h2>
+        <BibSample />
+        <ul style={{ margin: "16px 0", paddingLeft: 20 }}>
+          {rules.map((rule) => (
+            <li key={rule}>{rule}</li>
           ))}
-        </svg>
-        <figcaption style={{ marginTop: 4 }}>例</figcaption>
-      </figure>
-
-      <section style={line}>
-        <h2 style={h2}>塗り方の掟</h2>
+        </ul>
         {examples.map(([word, bits]) => (
           <div key={word} style={{ marginTop: 12 }}>
             {word}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-              {bits.split(" ").map((group, i) => (
-                <span key={i} style={{ display: "flex", border: "1px solid #888" }}>
-                  {[...group].map((b, k) => (
-                    <span key={k} style={{ width: 18, height: 18, background: b === "1" ? "#000" : "#fff" }} />
-                  ))}
-                </span>
-              ))}
-            </div>
+            <Cells bits={bits} />
           </div>
         ))}
       </section>
 
+      {/* 問題：たすきの色の背景に、ゼッケンの形で表示 */}
       {order.map((r) => (
-        <section
-          key={r}
-          style={{
-            background: colors[r], position: "relative", marginBottom: 16,
-            padding: "28px 24px", borderRadius: 10, border: "1px solid #888",
-          }}
-        >
-          {[{ top: 6, left: 8 }, { top: 6, right: 8 }, { bottom: 6, left: 8 }, { bottom: 6, right: 8 }].map((pin, i) => (
-            <span
-              key={i}
-              aria-hidden
-              style={{ position: "absolute", ...pin, width: 8, height: 8, borderRadius: 4, background: "#ddd", border: "1px solid #666" }}
-            />
-          ))}
+        <section key={r} style={{ ...frame, background: colors[r], position: "relative", marginBottom: 16, padding: "28px 24px" }}>
+          <Pins />
           {rows[r].q.map((text, j) => (
             <p
               key={j}
