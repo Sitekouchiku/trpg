@@ -59,8 +59,9 @@ export default function Akeome2027() {
   return (
     <main style={{ maxWidth: 640, margin: "0 auto", padding: "24px 16px" }}>
       <div style={{ textAlign: "center", marginBottom: 32, lineHeight: 2 }}>
-        <h1 style={{ fontSize: 28, fontWeight: 700 }}>Congratulation!</h1>
-        <p>見事QRコードを作れたね。じゃあ最後の謎を置いておくよ。</p>
+        <h1 style={{ fontSize: 28, fontWeight: 700 }}>Congratulations!</h1>
+        <p>見事QRコードを作れたね。</p>
+        <p>最後の謎、解けるかな？</p>
         <p style={{ fontSize: 20, fontWeight: 700, marginTop: 16 }}>「彼らの胸に聞いてみよう」</p>
       </div>
       <ol style={{ listStyle: "none", padding: 0, maxWidth: 240, margin: "0 auto" }}>

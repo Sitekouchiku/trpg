@@ -7,6 +7,7 @@ import { rows } from "./questions";
 const rules: string[] = [
   "下のルールに従い、マスを埋めよ",
   "ヒントが欲しい場合は言ってください",
+  "重要：意味ある単語にならないものがあります（できるだけ意味があるものにしたけどね）",
   "追記：ことばは大事にとっておこう",
 ];
 
@@ -132,8 +133,8 @@ export default async function Nazo2027() {
 
   return (
     <main style={{ maxWidth: 640, margin: "0 auto", padding: "24px 16px" }}>
-      <h1 style={{ fontSize: 28, fontWeight: 700 }}>新春なぞ駅伝 2027</h1>
-      <p style={{ margin: "8px 0 24px" }}>たすきをつなげ。</p>
+      <h1 style={{ fontSize: 28, fontWeight: 700 }}>箱根のなぞ駅伝 2027</h1>
+      <p style={{ margin: "8px 0 24px" }}>駅伝に絡めた問題を用意しました。ぜひ楽しんでいってください。</p>
 
       {/* ヒント枠：ゼッケン・ルール・塗り方をまとめる */}
       <section style={{ ...frame, marginBottom: 24 }}>
