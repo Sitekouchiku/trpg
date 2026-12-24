@@ -42,7 +42,7 @@ export default function Kotoyoro2027() {
     <main className="kotoyoro" id="top">
       <style>{css}</style>
 
-      <h1>ことしもよろしくおねがいします</h1>
+      <h1>今年もよろしくお願いします</h1>
 
       <p>全問クリアおめでとう。</p>
       <p>
