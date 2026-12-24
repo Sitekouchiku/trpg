@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+import Kotoyoro2027 from "../kotoyoro2027/page";
 import { rows } from "../nazo2027/questions";
 
 const message = "ことしもよろしくおねがいします";
@@ -56,6 +60,21 @@ function pick() {
 }
 
 export default function Akeome2027() {
+  const [answer, setAnswer] = useState("");
+  const [cleared, setCleared] = useState(false);
+  const [wrong, setWrong] = useState(false);
+
+  // 送信したときに答え合わせ（前後や途中の空白は無視する）
+  function check(e: { preventDefault: () => void }) {
+    e.preventDefault();
+    const ok = answer.replace(/\s/g, "") === message;
+    setCleared(ok);
+    setWrong(!ok);
+  }
+
+  // 正解したら kotoyoro2027 の中身に切り替える
+  if (cleared) return <Kotoyoro2027 />;
+
   return (
     <main style={{ maxWidth: 640, margin: "0 auto", padding: "24px 16px" }}>
       <div style={{ textAlign: "center", marginBottom: 32, lineHeight: 2 }}>
@@ -74,6 +93,25 @@ export default function Akeome2027() {
           </li>
         ))}
       </ol>
+
+      <form onSubmit={check} style={{ maxWidth: 320, margin: "32px auto 0", textAlign: "center" }}>
+        <label htmlFor="answer">答えを全角ひらがなで入力してね</label>
+        <input
+          id="answer"
+          type="text"
+          value={answer}
+          onChange={(e) => {
+            setAnswer(e.target.value);
+            setWrong(false);
+          }}
+          autoComplete="off"
+          style={{ display: "block", boxSizing: "border-box", width: "100%", margin: "8px 0", padding: "10px 12px", fontSize: 16, border: "1px solid #888", borderRadius: 4, background: "#fff", color: "#000" }}
+        />
+        <button type="submit" style={{ padding: "8px 32px", border: "1px solid #888", borderRadius: 4, cursor: "pointer" }}>
+          送信
+        </button>
+        {wrong && <p role="alert" style={{ marginTop: 8 }}>ちがうみたい。もう一度考えてみて。</p>}
+      </form>
     </main>
   );
 }

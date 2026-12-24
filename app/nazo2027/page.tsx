@@ -1,20 +1,32 @@
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
+import { Klee_One } from "next/font/google";
 import { connection } from "next/server";
 import { rows } from "./questions";
 
-// ヒント枠に出すルール。増減はここで。
-const rules: string[] = [
+// 出題の文章に使う楷書風フォント
+const kaisho = Klee_One({ weight: "600", subsets: ["latin"], preload: false });
+
+// ヒント枠の文章。増減はここで。
+// 出題
+const orders: string[] = [
   "下のルールに従い、マスを埋めよ",
   "そうそう、ことばは大事にとっておこう",
+];
 
-  "ヒントが欲しい場合は言ってください",
-  "重要：意味ある単語にならないものがあります",
-  "（できるだけ意味があるものにしたけどね）",
-  "ヒント：2027/1/1時点で公開されている情報から出題しています。",
-  "訂正などは適宜タケナカ支部に送ります",
+// 説明
+const guides: string[] = [
   
-  "訂正１：青背景「中」右下は(2)ではなく(3)です"
+  "重要：意味ある単語にならないものがあります（できるだけ意味があるものにしたけどね）",
+  
+];
+
+// 補足・訂正
+const notices: string[] = [
+  "2027/1/1時点で公開されている情報から出題しています。",
+  "ヒントが欲しい場合は言ってください",
+  "訂正などは適宜タケナカ支部に送ります",
+  "訂正１：青背景「中」右下は(2)ではなく(3)です",
 ];
 
 // 塗り方を推理するための例（1＝黒、0＝白、1文字につき3マス）
@@ -146,11 +158,40 @@ export default async function Nazo2027() {
       <section style={{ ...frame, marginBottom: 24 }}>
         <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 12 }}>年賀状に記せ</h2>
         <BibSample />
-        <ul style={{ margin: "16px 0", paddingLeft: 20 }}>
-          {rules.map((rule) => (
-            <li key={rule}>{rule}</li>
+
+        {/* 出題：ベージュの枠に楷書 */}
+        <div
+          className={kaisho.className}
+          style={{ margin: "16px 0", padding: "16px 20px", background: "#f5ecd7", color: "#2b2118", border: "3px double #8a6d3b", fontSize: 20, lineHeight: 2, textAlign: "center" }}
+        >
+          {orders.map((line) => (
+            <p key={line}>{line}</p>
           ))}
-        </ul>
+        </div>
+
+        {/* 説明：普通の文章 */}
+        <div style={{ margin: "16px 0", fontSize: 14, lineHeight: 1.9 }}>
+          {guides.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </div>
+
+        {/* 補足・訂正：事務連絡風のゴシック */}
+        <div
+          style={{ margin: "16px 0", padding: "8px 12px", borderTop: "1px solid #888", borderBottom: "1px solid #888", fontFamily: "'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif", fontSize: 12, lineHeight: 1.8 }}
+        >
+          {notices.map((line) => (
+            <p key={line}>※ {line}</p>
+          ))}
+          <p>
+            ※ 大会の情報は、
+            <a href="https://www.hakone-ekiden.jp/" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>
+              箱根駅伝の公式サイト
+            </a>
+            から見られます。
+          </p>
+        </div>
+
         {examples.map(([word, bits]) => (
           <div key={word} style={{ marginTop: 12 }}>
             {word}

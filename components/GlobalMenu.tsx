@@ -14,7 +14,7 @@ const LABELS: Record<string, string> = {
 };
 
 // 非表示にしたいフォルダ
-const EXCLUDE = ["auth", "submitform", "api", "nazo2027","akeome2027",];
+const EXCLUDE = ["auth", "submitform", "api", "nazo2027","akeome2027","kotoyoro2027"];
 
 // トップに直接並べる項目(この順番で表示)
 const TOP_ORDER = ["mypage", "settings"];
