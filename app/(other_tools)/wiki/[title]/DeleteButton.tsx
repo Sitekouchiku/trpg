@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { supabase } from "../../../lib/supabase";
+import { supabase } from "../../../../lib/supabase";
 
 export function DeleteButton({ id, title }: { id: string; title: string }) {
   const [isDeleting, setIsDeleting] = useState(false);

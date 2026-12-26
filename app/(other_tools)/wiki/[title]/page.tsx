@@ -1,4 +1,4 @@
-import { supabase } from "../../../lib/supabase";
+import { supabase } from "../../../../lib/supabase";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 // ★追加：削除処理を行うためのボタン（クライアントコンポーネント）をインポート

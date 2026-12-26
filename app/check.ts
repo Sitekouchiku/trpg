@@ -1,4 +1,4 @@
-import { rows } from "./nazo2027/questions";
+import { rows } from "./(nazotoki)/nazo2027/questions";
 
 const message = "ことしもよろしくおねがいします";
 

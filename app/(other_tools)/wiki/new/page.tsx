@@ -5,7 +5,7 @@ import Link from "next/link";
 import dynamic from 'next/dynamic';
 import { useSearchParams } from "next/navigation"; 
 import { useState, useEffect } from "react";
-import { supabase } from "../../../lib/supabase";
+import { supabase } from "../../../../lib/supabase";
 
 const Editor = dynamic(() => import('./Editor'), { ssr: false });
 
