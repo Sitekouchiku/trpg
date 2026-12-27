@@ -73,7 +73,7 @@ export default async function Home() {
       </section>
 
       <div style={{ marginTop: '40px', fontSize: '0.9rem', color: '#666' }}>
-        <p>© 2026 雨氷卓KP</p>
+        <p>© 2026-2027 雨氷卓KP</p>
         <p></p>
       </div>
     </div>
