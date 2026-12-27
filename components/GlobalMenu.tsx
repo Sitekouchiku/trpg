@@ -16,6 +16,9 @@ const LABELS: Record<string, string> = {
 // 非表示にしたいフォルダ
 const EXCLUDE = ["auth", "submitform", "api", "nazo2027","akeome2027","kotoyoro2027"];
 
+// 中身ごと非表示にしたいルートグループ(括弧つきのフォルダ)。ここに書いた中のフォルダはメニューに出ません。
+const HIDDEN_GROUPS = ["(nazotoki)"];
+
 // トップに直接並べる項目(この順番で表示)
 const TOP_ORDER = ["mypage", "settings"];
 
@@ -35,13 +38,26 @@ const sortByOrder = (names: string[], order: string[]) =>
     return (ia === -1 ? Infinity : ia) - (ib === -1 ? Infinity : ib);
   });
 
+// app の中のページ用フォルダ名を集める。
+// (括弧) のフォルダはルートグループで URL に出ないので、中を掘って探す。
+// _ で始まるフォルダは部品置き場なので除く。
+function listRouteFolders(dir: string): string[] {
+  return fs.readdirSync(dir, { withFileTypes: true })
+    .filter(d => d.isDirectory())
+    .flatMap(d => {
+      if (d.name.startsWith('(')) {
+        return HIDDEN_GROUPS.includes(d.name) ? [] : listRouteFolders(path.join(dir, d.name));
+      }
+      if (d.name.startsWith('_')) return [];
+      return [d.name.toLowerCase()];
+    });
+}
+
 export default function GlobalMenu() {
   const appDirectory = path.join(process.cwd(), 'app');
 
-  const allFolders = fs.readdirSync(appDirectory, { withFileTypes: true })
-    .filter(d => d.isDirectory())
-    .map(d => d.name.toLowerCase())
-    .filter(name => !name.startsWith('(') && !name.startsWith('_') && !EXCLUDE.includes(name));
+  const allFolders = listRouteFolders(appDirectory)
+    .filter(name => !EXCLUDE.includes(name));
 
   // トップ固定項目(存在するものだけ)
   const topItems = TOP_ORDER.filter(n => allFolders.includes(n)).map(toItem);
