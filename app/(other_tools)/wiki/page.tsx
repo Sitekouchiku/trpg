@@ -98,6 +98,7 @@ export default async function WikiTop() {
           <div style={{ marginTop: '20px', paddingTop: '20px', borderTop: '1px solid #ddd' }}>
             <h4 style={{ fontSize: '0.9rem', marginBottom: '10px' }}>クイックリンク</h4>
             <ul style={{ fontSize: '0.85rem', paddingLeft: '20px', color: '#0070f3' }}>
+              <li><Link href="/wiki/list">記事一覧（検索機能付き）</Link></li>
               <li style={{ marginBottom: '5px' }}><Link href="/wiki/help">当Wikiについて（現在作成中）</Link></li>
               <li><Link href="/wiki/rules">利用規約（現在作成中）</Link></li>
             </ul>
