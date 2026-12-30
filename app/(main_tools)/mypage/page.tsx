@@ -5,6 +5,7 @@ import Link from "next/link";
 import { supabase } from "../../../lib/supabase";
 import LockManager from "./LockManager";
 import HistoryManager from "./HistoryManager";
+import VisibilityManager from "./VisibilityManager";
 
 type Role = "user" | "admin";
 
@@ -120,6 +121,12 @@ export default function MyPage() {
             更新前の内容が自動保存されています。「この版に戻す」で復元できます。
           </p>
           <HistoryManager />
+
+          <h4 style={{ marginTop: "32px" }}>謎解きページの公開設定</h4>
+          <p style={{ fontSize: "0.9rem", color: "#666" }}>
+            「自動」は、公開日時（日本時間）になると公開されます。「常に公開」「常に非公開」は、日時より優先されます。
+          </p>
+          <VisibilityManager />
         </section>
       )}
 
