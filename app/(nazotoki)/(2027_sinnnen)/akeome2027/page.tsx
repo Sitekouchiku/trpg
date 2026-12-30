@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Kotoyoro2027 from "../kotoyoro2027/page";
+import { useRouter } from "next/navigation";
 import { rows } from "../nazo2027/questions";
 
 const message = "ことしもよろしくおねがいします";
@@ -59,20 +59,17 @@ function pick() {
 }
 
 export default function Akeome2027() {
+  const router = useRouter();
   const [answer, setAnswer] = useState("");
-  const [cleared, setCleared] = useState(false);
   const [wrong, setWrong] = useState(false);
 
   // 送信したときに答え合わせ（前後や途中の空白は無視する）
   function check(e: { preventDefault: () => void }) {
     e.preventDefault();
     const ok = answer.replace(/\s/g, "") === message;
-    setCleared(ok);
     setWrong(!ok);
+    if (ok) router.push("/kotoyoro2027"); // 正解したら移動
   }
-
-  // 正解したら kotoyoro2027 の中身に切り替える
-  if (cleared) return <Kotoyoro2027 />;
 
   return (
     <main style={{ maxWidth: 640, margin: "0 auto", padding: "24px 16px" }}>
