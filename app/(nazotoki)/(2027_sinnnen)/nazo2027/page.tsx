@@ -27,6 +27,7 @@ const notices: string[] = [
   "ヒントが欲しい場合は言ってください",
   "訂正などは適宜タケナカ支部に送ります",
   "訂正１：青背景「中」右下は(2)ではなく(3)です",
+  "2027/1/2 14:30頃：お助けを追加しましたよ"
 ];
 
 // 塗り方を推理するための例（1＝黒、0＝白、1文字につき3マス）
@@ -73,6 +74,8 @@ const pins = [{ top: 6, left: 8 }, { top: 6, right: 8 }, { bottom: 6, left: 8 },
 
 const sides = ["l", "c", "r"];
 const labels = ["左", "中", "右"];
+// 答えが単体では意味を持たない問題（赤枠にする）
+const fragments = new Set(["4-l", "8-l", "8-c", "9-c", "14-l", "19-l", "19-c", "20-l"]);
 
 // public/nazo2027 にある画像を「大学番号-l / -c / -r」で引けるようにする
 function findImages() {
@@ -216,7 +219,7 @@ export default async function Nazo2027() {
                   <img
                     src={src}
                     alt={`${labels[j]}の謎`}
-                    style={{ display: "block", maxWidth: "100%", margin: "0 auto", boxSizing: "border-box", border: "2px solid #1d3147", borderRadius: 12 }}
+                    style={{ display: "block", maxWidth: "100%", margin: "0 auto", boxSizing: "border-box", border: fragments.has(`${r + 1}-${sides[j]}`) ? "3px solid #e60033" : "2px solid #1d3147", borderRadius: 12 }}
                   />
                 ) : (
                   text
